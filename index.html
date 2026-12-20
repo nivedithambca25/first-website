@@ -1,160 +1,201 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SEOUL DOGS | Korean Corn Dog Cafe</title>
+    <title>SEOUL DOGS | Korean Street Food Cafe</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
-    <header>
-        <nav>
-            <h2>SEOUL DOGS 🌭</h2>
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">SEOUL<span>DOGS.</span> 🌭</a>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#offers">Offers</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
 
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-    <!-- HOME SECTION -->
-    <section id="home">
+        <a href="#menu" class="nav-button">Order Now ↗</a>
+    </nav>
+</header>
 
-        <h1>Seoul-fully Delicious!</h1>
+<main>
 
-        <h3>Your Favourite Korean Corn Dog Destination</h3>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">♡ A LITTLE TASTE OF KOREA ♡</span>
 
-        <p>
-            Crispy on the outside, cheesy on the inside.
-            Experience the taste of Korean street food!
-        </p>
-
-        <a href="#menu">Explore Our Menu</a>
-
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section id="about">
-
-        <h2>Welcome to SEOUL DOGS</h2>
+        <h1>Seoul-fully<br><span>Delicious!</span></h1>
 
         <p>
-            SEOUL DOGS is a Korean-inspired cafe
-            bringing the delicious taste of Korean
-            street food to your neighbourhood.
-
-            From crispy corn dogs to cheesy delights
-            and refreshing bubble tea, we have
-            something special for everyone!
+            Crispy outside, cheesy inside!
+            Discover your new favourite Korean street food.
         </p>
 
-    </section>
-
-
-    <!-- MENU SECTION -->
-    <section id="menu">
-
-        <h2>Our Delicious Menu</h2>
-
-        <p>Discover your favourite Korean treats!</p>
-
-        <div class="menu-container">
-
-            <div class="menu-item">
-                <h3>Classic Korean Corn Dog</h3>
-                <p>Golden, crispy and delicious.</p>
-                <p>₹99</p>
-            </div>
-
-            <div class="menu-item">
-                <h3>Mozzarella Corn Dog</h3>
-                <p>Filled with delicious melted cheese.</p>
-                <p>₹149</p>
-            </div>
-
-            <div class="menu-item">
-                <h3>Potato Corn Dog</h3>
-                <p>Crispy potato bites with a tasty filling.</p>
-                <p>₹129</p>
-            </div>
-
-            <div class="menu-item">
-                <h3>Spicy Korean Corn Dog</h3>
-                <p>A delicious spicy Korean twist.</p>
-                <p>₹139</p>
-            </div>
-
-            <div class="menu-item">
-                <h3>Ramen Corn Dog</h3>
-                <p>Crunchy ramen-coated goodness.</p>
-                <p>₹149</p>
-            </div>
-
-            <div class="menu-item">
-                <h3>Bubble Tea & Korean Drinks</h3>
-                <p>Refreshing drinks to complete your meal.</p>
-                <p>From ₹99</p>
-            </div>
-
+        <div class="hero-buttons">
+            <a href="#menu" class="primary-btn">Explore Menu ↗</a>
+            <a href="#about" class="secondary-btn">Our Story</a>
         </div>
 
-    </section>
+        <p class="hero-note">Made with love, served with happiness ♡</p>
+    </div>
 
+    <div class="hero-image">
+        <img
+        src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=900"
+        alt="Delicious crispy street food">
+        <span class="floating-label">Made with ♡</span>
+    </div>
+</section>
 
-    <!-- OFFERS SECTION -->
-    <section id="offers">
+<section class="about" id="about">
+    <span class="tag">ANNYEONG! 👋</span>
+    <h2>Welcome to <span>SEOUL DOGS</span></h2>
 
-        <h2>Special Offers</h2>
+    <p>
+        Bringing the exciting flavours of Korean street food
+        to your table! From crispy corn dogs to cheesy bites
+        and refreshing bubble tea, every bite is a little
+        celebration.
+    </p>
+</section>
 
-        <h3>Combo Time!</h3>
+<section class="menu-section" id="menu">
 
-        <p>
-            Enjoy your favourite Korean Corn Dog
-            with a refreshing bubble tea.
-        </p>
+    <span class="tag">MADE TO MAKE YOU SMILE</span>
+    <h2>Our <span>Yummy Menu</span></h2>
+    <p class="section-description">Pick your favourite Korean treat!</p>
 
-        <p>Special combo offers available!</p>
+    <div class="menu-grid">
 
-    </section>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600" alt="Classic corn dog">
+            <div class="food-info">
+                <span class="food-category">CLASSIC FAVOURITE</span>
+                <h3>Classic Korean Corn Dog</h3>
+                <p>Golden, crispy and delicious.</p>
+                <div class="food-bottom">
+                    <strong>₹99</strong>
+                    <button class="add-btn" data-name="Classic Korean Corn Dog" data-price="99">+ Add</button>
+                </div>
+            </div>
+        </article>
 
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?w=600" alt="Cheesy snack">
+            <div class="food-info">
+                <span class="food-category">CHEESE LOVERS</span>
+                <h3>Mozzarella Corn Dog</h3>
+                <p>Cheesy goodness in every bite.</p>
+                <div class="food-bottom">
+                    <strong>₹149</strong>
+                    <button class="add-btn" data-name="Mozzarella Corn Dog" data-price="149">+ Add</button>
+                </div>
+            </div>
+        </article>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact">
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="Crispy potato food">
+            <div class="food-info">
+                <span class="food-category">CRUNCHY FAVOURITE</span>
+                <h3>Potato Corn Dog</h3>
+                <p>Extra crispy potato coating.</p>
+                <div class="food-bottom">
+                    <strong>₹129</strong>
+                    <button class="add-btn" data-name="Potato Corn Dog" data-price="129">+ Add</button>
+                </div>
+            </div>
+        </article>
 
-        <h2>Visit SEOUL DOGS</h2>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" alt="Spicy street food">
+            <div class="food-info">
+                <span class="food-category">SPICY PICK</span>
+                <h3>Spicy Korean Corn Dog</h3>
+                <p>A little spice, a lot of flavour.</p>
+                <div class="food-bottom">
+                    <strong>₹139</strong>
+                    <button class="add-btn" data-name="Spicy Korean Corn Dog" data-price="139">+ Add</button>
+                </div>
+            </div>
+        </article>
 
-        <p>Come and enjoy the Korean street food experience!</p>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?w=600" alt="Ramen dish">
+            <div class="food-info">
+                <span class="food-category">CRUNCHY SPECIAL</span>
+                <h3>Ramen Corn Dog</h3>
+                <p>Crunchy ramen-coated goodness.</p>
+                <div class="food-bottom">
+                    <strong>₹149</strong>
+                    <button class="add-btn" data-name="Ramen Corn Dog" data-price="149">+ Add</button>
+                </div>
+            </div>
+        </article>
 
-        <p>Email: hello@seouldogs.example</p>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1558857563-b371033873b8?w=600" alt="Bubble tea">
+            <div class="food-info">
+                <span class="food-category">SIP & RELAX</span>
+                <h3>Korean Drinks & Bubble Tea</h3>
+                <p>Refreshing drinks for every mood.</p>
+                <div class="food-bottom">
+                    <strong>From ₹99</strong>
+                    <button class="add-btn" data-name="Korean Drinks and Bubble Tea" data-price="99">+ Add</button>
+                </div>
+            </div>
+        </article>
 
-        <p>Instagram: @seouldogs</p>
+    </div>
 
-    </section>
+    <div class="cart-box">
+        <h3>🛍️ Your Shopping Cart</h3>
+        <ul id="cartItems">
+            <li>Your cart is empty. Add something yummy!</li>
+        </ul>
+        <h3>Total: ₹<span id="cartTotal">0</span></h3>
+        <button class="primary-btn" id="checkoutBtn">Place Your Order ↗</button>
+    </div>
 
+</section>
 
-    <!-- FOOTER -->
-    <footer>
+<section class="offers" id="offers">
+    <span class="tag">A LITTLE EXTRA HAPPINESS</span>
+    <h2>Good Food. <span>Good Mood.</span></h2>
+    <p>Bring your favourite people and enjoy a Korean street food treat!</p>
+    <a href="#menu" class="primary-btn">Find Your Favourite ↗</a>
+</section>
 
-        <h3>SEOUL DOGS 🌭</h3>
+<section class="contact" id="contact">
+    <span class="tag">LET'S CONNECT</span>
+    <h2>Come Say <span>Annyeong!</span></h2>
+    <p>Have questions? We'd love to hear from you.</p>
+    <a href="mailto:hello@seouldogs.example" class="primary-btn">Email Us ↗</a>
+    <p class="contact-note">Demo contact details – replace before real business use.</p>
+</section>
 
-        <p>Made with love and a little Korean flavour!</p>
+</main>
 
-        <p>© 2026 SEOUL DOGS. Fictional cafe project.</p>
+<footer>
+    <h2>SEOUL DOGS 🌭</h2>
+    <p>Korean street food made with love ♡</p>
+    <p>© 2026 SEOUL DOGS. Sample café website.</p>
+</footer>
 
-    </footer>
+<script src="script.js"></script>
 
 </body>
 </html>
