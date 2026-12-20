@@ -1,5 +1,6 @@
 
-// SEOUL DOGS - Website functionality
+
+// SEOUL DOGS SHOPPING CART
 
 let cart = [];
 
@@ -7,17 +8,17 @@ const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
 const checkoutBtn = document.getElementById("checkoutBtn");
 
-// ADD ITEMS TO CART
+// ADD TO CART
 document.querySelectorAll(".add-btn").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function () {
 
-        const name = button.dataset.name;
-        const price = Number(button.dataset.price);
+        const name = this.dataset.name;
+        const price = Number(this.dataset.price);
 
-        const existingItem = cart.find(item => item.name === name);
+        const existing = cart.find(item => item.name === name);
 
-        if (existingItem) {
-            existingItem.quantity++;
+        if (existing) {
+            existing.quantity++;
         } else {
             cart.push({
                 name: name,
@@ -28,16 +29,15 @@ document.querySelectorAll(".add-btn").forEach(button => {
 
         updateCart();
 
-        button.textContent = "✓ Added!";
+        this.textContent = "✓ Added!";
         setTimeout(() => {
-            button.textContent = "Add to Cart";
+            this.textContent = "Add to Cart +";
         }, 1000);
     });
 });
 
-// UPDATE CART DISPLAY
+// UPDATE CART
 function updateCart() {
-
     cartItems.innerHTML = "";
 
     let total = 0;
@@ -47,43 +47,38 @@ function updateCart() {
     }
 
     cart.forEach((item, index) => {
-
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
+        total += item.price * item.quantity;
 
         const li = document.createElement("li");
 
-        li.innerHTML = `
-            <strong>${item.name}</strong><br>
-            ₹${item.price} × ${item.quantity} = ₹${itemTotal}
-            <button class="remove-btn" data-index="${index}">
-                Remove
-            </button>
-        `;
+        const details = document.createElement("span");
+        details.textContent =
+            `${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`;
 
-        cartItems.appendChild(li);
-    });
+        const remove = document.createElement("button");
+        remove.textContent = "− Remove";
+        remove.className = "remove-btn";
 
-    cartTotal.textContent = "₹" + total;
+        remove.addEventListener("click", () => {
+            item.quantity--;
 
-    document.querySelectorAll(".remove-btn").forEach(button => {
-        button.addEventListener("click", () => {
-            const index = Number(button.dataset.index);
-
-            cart[index].quantity--;
-
-            if (cart[index].quantity <= 0) {
+            if (item.quantity <= 0) {
                 cart.splice(index, 1);
             }
 
             updateCart();
         });
+
+        li.appendChild(details);
+        li.appendChild(remove);
+        cartItems.appendChild(li);
     });
+
+    cartTotal.textContent = "₹" + total;
 }
 
-// CHECKOUT
+// CHECKOUT SUMMARY
 checkoutBtn.addEventListener("click", () => {
-
     if (cart.length === 0) {
         alert("Your cart is empty! Add something delicious 💗");
         return;
@@ -96,8 +91,7 @@ checkoutBtn.addEventListener("click", () => {
     });
 
     const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
+        (sum, item) => sum + item.price * item.quantity, 0
     );
 
     message += `\nTotal: ₹${total}`;
@@ -106,22 +100,19 @@ checkoutBtn.addEventListener("click", () => {
     alert(message);
 });
 
-// MOBILE NAVIGATION
+// MOBILE MENU
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-if (menuToggle && navLinks) {
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
 
-    menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("active");
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
     });
+});
 
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
-        });
-    });
-}
-
-// INITIAL CART
+// FIRST CART DISPLAY
 updateCart();
